@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "FileIOAndLINQ/1.0.0": {
+        "dependencies": {
+          "ServiceStack.Text": "8.4.0"
+        },
+        "runtime": {
+          "FileIOAndLINQ.dll": {}
+        }
+      },
+      "ServiceStack.Text/8.4.0": {
+        "runtime": {
+          "lib/net8.0/ServiceStack.Text.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "8.4.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "FileIOAndLINQ/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ServiceStack.Text/8.4.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-sm/djcCmuoo6jrMxxjEMkTyMcAWQhJndZTTyd/vqY3IjC8jzqpLvmdgSTaBQFmBT3hdhIqbX/8cBQz0+xH4w2A==",
+      "path": "servicestack.text/8.4.0",
+      "hashPath": "servicestack.text.8.4.0.nupkg.sha512"
+    }
+  }
+}

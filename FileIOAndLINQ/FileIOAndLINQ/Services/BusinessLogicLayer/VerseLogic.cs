@@ -122,5 +122,36 @@ namespace FileIOAndLINQ.Services.BusinessLogicLayer
             // Return the DAO method
             return _verseDAO.ReadVersesFromFile(fileName);
         }
+
+        /// <summary>
+        /// Search the inventory for verses whose reference, text, or meaning
+        /// contain the given search text
+        /// </summary>
+        /// <param name="searchText"></param>
+        /// <returns></returns>
+        public List<VerseDisplayModel> SearchVerses(string searchText)
+        {
+            // Get the full list of display verses
+            List<VerseDisplayModel> allVerses = GetAllVerses();
+
+            // Use LINQ method syntax to filter the verses based on the search text
+            List<VerseDisplayModel> filteredVerses = allVerses.Where(verse =>
+                verse.Reference.ToLower().Contains(searchText.ToLower()) ||
+                verse.Text.ToLower().Contains(searchText.ToLower()) ||
+                verse.Meaning.ToLower().Contains(searchText.ToLower())).ToList();
+
+            // Return the filtered list
+            return filteredVerses;
+        }
+
+        /// <summary>
+        /// Get the total number of individual verses saved
+        /// </summary>
+        /// <returns></returns>
+        public int GetTotalVerseCount()
+        {
+            // Return the DAO method
+            return _verseDAO.GetTotalVerseCount();
+        }
     }
 }

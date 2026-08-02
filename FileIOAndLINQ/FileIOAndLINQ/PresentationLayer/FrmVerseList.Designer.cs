@@ -60,6 +60,9 @@ namespace FileIOAndLINQ.PresentationLayer
             this.rdoShowMostImportant = new System.Windows.Forms.RadioButton();
             this.trbNumberToShow = new System.Windows.Forms.TrackBar();
             this.dgvVerseDisplay = new System.Windows.Forms.DataGridView();
+            this.lblSearch = new System.Windows.Forms.Label();
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.lblTotalVerses = new System.Windows.Forms.Label();
             this.mnsFileActions.SuspendLayout();
             this.grpAddVerse.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudVerseImportance)).BeginInit();
@@ -365,13 +368,39 @@ namespace FileIOAndLINQ.PresentationLayer
             this.trbNumberToShow.TabIndex = 3;
             this.trbNumberToShow.Scroll += new System.EventHandler(this.TrbNumberToShowScrollEH);
             //
+            // lblSearch
+            //
+            this.lblSearch.AutoSize = true;
+            this.lblSearch.Location = new System.Drawing.Point(330, 32);
+            this.lblSearch.Name = "lblSearch";
+            this.lblSearch.Size = new System.Drawing.Size(47, 15);
+            this.lblSearch.TabIndex = 5;
+            this.lblSearch.Text = "Search:";
+            //
+            // txtSearch
+            //
+            this.txtSearch.Location = new System.Drawing.Point(386, 29);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(300, 23);
+            this.txtSearch.TabIndex = 6;
+            this.txtSearch.TextChanged += new System.EventHandler(this.TxtSearchTextChangedEH);
+            //
             // dgvVerseDisplay
             //
             this.dgvVerseDisplay.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvVerseDisplay.Location = new System.Drawing.Point(330, 27);
+            this.dgvVerseDisplay.Location = new System.Drawing.Point(330, 60);
             this.dgvVerseDisplay.Name = "dgvVerseDisplay";
-            this.dgvVerseDisplay.Size = new System.Drawing.Size(642, 658);
+            this.dgvVerseDisplay.Size = new System.Drawing.Size(642, 625);
             this.dgvVerseDisplay.TabIndex = 4;
+            //
+            // lblTotalVerses
+            //
+            this.lblTotalVerses.AutoSize = true;
+            this.lblTotalVerses.Location = new System.Drawing.Point(12, 688);
+            this.lblTotalVerses.Name = "lblTotalVerses";
+            this.lblTotalVerses.Size = new System.Drawing.Size(88, 15);
+            this.lblTotalVerses.TabIndex = 7;
+            this.lblTotalVerses.Text = "Total Verses: 0";
             //
             // FrmVerseList
             //
@@ -379,6 +408,9 @@ namespace FileIOAndLINQ.PresentationLayer
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(984, 701);
             this.Controls.Add(this.dgvVerseDisplay);
+            this.Controls.Add(this.lblSearch);
+            this.Controls.Add(this.txtSearch);
+            this.Controls.Add(this.lblTotalVerses);
             this.Controls.Add(this.trbNumberToShow);
             this.Controls.Add(this.grpFilterAndSort);
             this.Controls.Add(this.grpAddVerse);
@@ -433,5 +465,8 @@ namespace FileIOAndLINQ.PresentationLayer
         private System.Windows.Forms.RadioButton rdoShowMostImportant;
         private System.Windows.Forms.TrackBar trbNumberToShow;
         private System.Windows.Forms.DataGridView dgvVerseDisplay;
+        private System.Windows.Forms.Label lblSearch;
+        private System.Windows.Forms.TextBox txtSearch;
+        private System.Windows.Forms.Label lblTotalVerses;
     }
 }

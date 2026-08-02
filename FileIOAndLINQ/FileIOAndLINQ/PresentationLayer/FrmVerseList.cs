@@ -27,7 +27,9 @@ namespace FileIOAndLINQ.PresentationLayer
         string filter = "All Files (*.*)|*.*|" +
         "Text File (*.txt)|*.txt|" +
         "CSV File (*.csv)|*.csv|" +
-        "JSON File (*.json)|*.json";
+        "JSON File (*.json)|*.json|" +
+        "XML File (*.xml)|*.xml|" +
+        "Excel File (*.xlsx)|*.xlsx";
         // Store the number of verses to show
         private int _numToShow;
 
@@ -395,6 +397,9 @@ namespace FileIOAndLINQ.PresentationLayer
 
             // Update the maximum for the number to show track bar
             trbNumberToShow.Maximum = verses.Count;
+
+            // Update the total verses label
+            lblTotalVerses.Text = $"Total Verses: {_verseLogic.GetTotalVerseCount()}";
         }
 
         /// <summary>
@@ -541,6 +546,31 @@ namespace FileIOAndLINQ.PresentationLayer
                 }
             }
         } // End of TsmLoadClickEH
+
+        /// <summary>
+        /// Filter the displayed verses in real-time based on the search text
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void TxtSearchTextChangedEH(object sender, EventArgs e)
+        {
+            // Check if the search box is empty
+            if (string.IsNullOrWhiteSpace(txtSearch.Text))
+            {
+                // If so, show all verses
+                RefreshVersesDgv();
+            }
+            else
+            {
+                // Otherwise, get the filtered list of verses from the BLL
+                List<VerseDisplayModel> searchResults = _verseLogic.SearchVerses(txtSearch.Text);
+                // Change the DataSource for the verse binding source
+                _versesBindingSource.DataSource = searchResults;
+
+                // Format the data grid view
+                FormatVersesDgv();
+            }
+        }
     }
 }
 

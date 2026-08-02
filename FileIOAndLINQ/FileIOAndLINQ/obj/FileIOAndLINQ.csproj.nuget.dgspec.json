@@ -48,6 +48,10 @@
           "framework": "net8.0-windows7.0",
           "targetAlias": "net8.0-windows",
           "dependencies": {
+            "EPPlus": {
+              "target": "Package",
+              "version": "[6.2.10, )"
+            },
             "ServiceStack.Text": {
               "target": "Package",
               "version": "[8.4.0, )"

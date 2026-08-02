@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <PackageReference Include="ServiceStack.Text" Version="8.4.0" />
+    <PackageReference Include="EPPlus" Version="6.2.10" />
   </ItemGroup>
 
 </Project>
